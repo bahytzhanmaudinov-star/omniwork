@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="OmniWork - Simple and powerful digital tools for everyday work.">
+
+    <title>OmniWork - Your Digital Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">OmniWork</a>
+        <span class="version">v0.9.4</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="subtitle">YOUR DIGITAL WORKSPACE</span>
+
+            <h1>Powerful tools.<br>Simple work.</h1>
+
+            <p>
+                Process your files, simplify your work
+                and save valuable time.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <h2>Image Studio</h2>
+
+            <p>Compress, resize and convert images directly in your browser.</p>
+
+            <label for="imageInput">Choose an image</label>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <p id="imageInfo"></p>
+            <div class="format-settings">
+
+    <label for="outputFormat">
+        Output Format
+    </label>
+
+    <select id="outputFormat">
+
+        <option value="image/jpeg">
+            JPG - Best for photos
+        </option>
+
+        <option value="image/png">
+            PNG - Lossless and transparency
+        </option>
+
+        <option value="image/webp">
+            WebP - Modern web format
+        </option>
+
+    </select>
+
+    <p id="formatInfo" class="format-info">
+        JPEG compression with adjustable quality.
+    </p>
+
+</div>
+
+            <div class="settings">
+
+                <label for="quality">
+                    Image quality:
+                    <span id="qualityValue">80%</span>
+                </label>
+
+                <input
+                    type="range"
+                    id="quality"
+                    min="10"
+                    max="100"
+                    value="80"
+                >
+
+            </div>
+
+            <div class="resize-settings">
+
+                <h3>Image Dimensions</h3>
+
+                <div class="dimension-grid">
+
+                    <div>
+                        <label for="imageWidth">Width (px)</label>
+
+                        <input
+                            type="number"
+                            id="imageWidth"
+                            min="1"
+                            max="10000"
+                            placeholder="Width"
+                            disabled
+                        >
+                    </div>
+
+                    <div>
+                        <label for="imageHeight">Height (px)</label>
+
+                        <input
+                            type="number"
+                            id="imageHeight"
+                            min="1"
+                            max="10000"
+                            placeholder="Height"
+                            disabled
+                        >
+                    </div>
+
+                </div>
+
+                <label class="checkbox-label">
+                    <input
+                        type="checkbox"
+                        id="keepRatio"
+                        checked
+                    >
+                    Keep aspect ratio
+                </label>
+
+                <button
+                    id="resetDimensions"
+                    type="button"
+                    class="secondary-button"
+                    disabled
+                >
+                    Reset Dimensions
+                </button>
+
+            </div>
+
+            <button id="compressButton" disabled>
+                Process Image
+            </button>
+
+            <p id="status" role="status"></p>
+
+            <img id="preview" alt="Image preview" hidden>
+
+            <a id="downloadButton" hidden>
+                Download Image
+            </a>
+<!-- Batch Processing Studio -->
+
+<div class="batch-studio">
+
+    <h2>Batch Processing</h2>
+
+    <p>
+        Process multiple images in one operation.
+    </p>
+
+    <label for="batchInput">
+        Choose multiple images
+    </label>
+
+    <input
+        type="file"
+        id="batchInput"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+
+    <p id="batchInfo">
+        No images selected.
+    </p>
+
+    <div id="batchFileList"></div>
+    <!-- Batch Resize Settings -->
+<!-- Smart Presets System -->
+<!-- ====================================== -->
+<!-- OmniWork v0.8.0                        -->
+<!-- OmniFlow Workflow Studio               -->
+<!-- ====================================== -->
+
+<section class="workflow-studio">
+
+    <div class="workflow-header">
+
+        <h3>OmniFlow</h3>
+
+        <span class="workflow-version">
+            v1.0
+        </span>
+
+    </div>
+
+    <p class="workflow-description">
+        Create, save and reuse your automated
+        image processing workflows.
+    </p>
+
+    <!-- Workflow Name -->
+
+    <label for="workflowName">
+        Workflow Name
+    </label>
+
+    <input
+        type="text"
+        id="workflowName"
+        placeholder="My Product Images"
+        maxlength="60"
+        autocomplete="off"
+    >
+
+    <!-- Workflow Pipeline -->
+
+    <div class="workflow-pipeline">
+
+        <div class="workflow-step">
+
+            <span class="workflow-step-number">
+                01
+            </span>
+
+            <div>
+                <strong>Resize</strong>
+                <p id="workflowResizeInfo">
+                    Original dimensions
+                </p>
+            </div>
+
+        </div>
+
+        <div class="workflow-step">
+
+            <span class="workflow-step-number">
+                02
+            </span>
+
+            <div>
+                <strong>Compression</strong>
+                <p id="workflowQualityInfo">
+                    Current quality settings
+                </p>
+            </div>
+
+        </div>
+
+        <div class="workflow-step">
+
+            <span class="workflow-step-number">
+                03
+            </span>
+
+            <div>
+                <strong>Conversion</strong>
+                <p id="workflowFormatInfo">
+                    Current output format
+                </p>
+            </div>
+
+        </div>
+
+        <div class="workflow-step">
+
+            <span class="workflow-step-number">
+                04
+            </span>
+
+            <div>
+                <strong>Export</strong>
+                <p>ZIP Archive</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Workflow Actions -->
+<!-- Workflow Editor -->
+
+<div id="workflowEditor" hidden>
+
+    <p id="editingWorkflowInfo">
+        Editing saved workflow
+    </p>
+
+    <div class="workflow-editor-actions">
+
+        <button
+            type="button"
+            id="updateWorkflowButton"
+        >
+            Update Workflow
+        </button>
+
+        <button
+            type="button"
+            id="cancelWorkflowEditButton"
+        >
+            Cancel Editing
+        </button>
+
+    </div>
+
+</div>
+    <div class="workflow-actions">
+
+        <button
+            type="button"
+            id="saveWorkflowButton"
+        >
+            Save Workflow
+        </button>
+
+        <button
+            type="button"
+            id="runWorkflowButton"
+            disabled
+        >
+            Run Workflow
+        </button>
+
+    </div>
+
+    <p id="workflowStatus" role="status">
+        Configure your first workflow.
+    </p>
+
+    <!-- Saved Workflows -->
+
+    <div class="saved-workflows">
+
+        <h4>Saved Workflows</h4>
+
+        <p id="workflowCount">
+            0 saved workflows
+        </p>
+
+        <div id="workflowList">
+
+            <p class="workflow-empty">
+                No saved workflows yet.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="workflow-privacy">
+        Your workflow settings are stored locally
+        in your browser.
+    </p>
+
+</section>
+<div class="preset-studio">
+
+    <h3>Smart Presets</h3>
+
+    <p class="preset-description">
+        Choose ready-to-use settings for your workflow.
+    </p>
+
+    <div class="preset-grid">
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="ecommerce"
+        >
+            <strong>E-commerce</strong>
+            <span>Product images</span>
+        </button>
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="social"
+        >
+            <strong>Social Media</strong>
+            <span>Social content</span>
+        </button>
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="website"
+        >
+            <strong>Website</strong>
+            <span>Optimized web images</span>
+        </button>
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="documents"
+        >
+            <strong>Documents</strong>
+            <span>Readable image files</span>
+        </button>
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="compression"
+        >
+            <strong>Maximum Compression</strong>
+            <span>Smaller file sizes</span>
+        </button>
+
+        <button
+            type="button"
+            class="preset-card"
+            data-preset="original"
+        >
+            <strong>Original Quality</strong>
+            <span>Lossless PNG encoding</span>
+        </button>
+
+    </div>
+
+    <div class="preset-summary">
+
+        <p id="activePreset">
+            Active preset: Custom
+        </p>
+
+        <p id="presetInfo" role="status">
+            Select a preset or configure settings manually.
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        id="resetPresetButton"
+        class="secondary-button"
+    >
+        Reset to Custom
+    </button>
+
+</div>
+<div class="batch-resize-settings">
+
+    <h3>Batch Resize Settings</h3>
+
+    <label for="batchResizeMode">
+        Resize Mode
+    </label>
+
+    <select id="batchResizeMode">
+
+        <option value="original">
+            Keep Original Dimensions
+        </option>
+
+        <option value="fit">
+            Fit Within Dimensions
+        </option>
+
+        <option value="exact">
+            Exact Dimensions
+        </option>
+
+    </select>
+
+    <div id="batchDimensionFields" hidden>
+
+        <div class="dimension-grid">
+
+            <div>
+
+                <label for="batchWidth">
+                    Width (px)
+                </label>
+
+                <input
+                    type="number"
+                    id="batchWidth"
+                    min="1"
+                    max="10000"
+                    value="1000"
+                >
+
+            </div>
+
+            <div>
+
+                <label for="batchHeight">
+                    Height (px)
+                </label>
+
+                <input
+                    type="number"
+                    id="batchHeight"
+                    min="1"
+                    max="10000"
+                    value="1000"
+                >
+
+            </div>
+
+        </div>
+
+        <label class="checkbox-label">
+
+            <input
+                type="checkbox"
+                id="batchPreventUpscale"
+                checked
+            >
+
+            Prevent Upscaling
+
+        </label>
+
+    </div>
+
+    <p id="batchResizeInfo">
+        Original image dimensions will be preserved.
+    </p>
+
+</div>
+
+    <button
+        id="batchProcessButton"
+        type="button"
+        disabled
+    >
+        Process All Images
+    </button>
+
+    <progress
+        id="batchProgress"
+        value="0"
+        max="100"
+        hidden
+    ></progress>
+
+    <p id="batchStatus" role="status"></p>
+
+    <div id="batchResults"></div>
+    <!-- ZIP Download System -->
+
+<div id="zipDownloadSection" hidden>
+
+    <div class="zip-summary">
+
+        <h3>Download All Images</h3>
+
+        <p id="zipInfo">
+            Your processed images are ready.
+        </p>
+
+    </div>
+
+    <button
+        id="downloadZipButton"
+        type="button"
+        disabled
+    >
+        Download All as ZIP
+    </button>
+
+    <p id="zipStatus" role="status"></p>
+
+</div>
+
+    <button
+        id="clearBatchButton"
+        type="button"
+        class="secondary-button"
+        disabled
+    >
+        Clear All
+    </button>
+
+</div>
+            <p class="privacy-note">
+                Private processing. Your image stays on your device.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>OmniWork &copy; 2026</p>
+        <p>Simple. Powerful. Private.</p>
+    </footer>
+
+ <script src="./image-engine.js"></script>
+ <script src="./zip.js"></script>
+ <script src="./workflow.js"></script>
+ <script src="./script.js"></script>
+ <script src="./diagnostics.js?v=091"></script>
+ <script src="image-tests.js"></script>
+ <script src="notifications.js"></script>
+
+</body>
+</html>
